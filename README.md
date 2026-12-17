@@ -25,7 +25,15 @@ reports/        HTML-отчёты: report.html (по теме) и harness.html (
 
 ## Как воспроизвести
 
-Заглушка: команда сборки появится после написания скриптов (`scripts/fetch.py`, `scripts/analyze.py`, `scripts/build_report.py`).
+```
+pip install -r requirements.txt
+python scripts/fetch.py
+python scripts/analyze.py
+python scripts/build_report.py
+python scripts/build_harness.py
+```
+
+Отчёты: `reports/report.html` (по теме) и `reports/harness.html` (о харнессе).
 
 ## Правила
 

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>{{TITLE}}</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; line-height: 1.6; }
+h1 { border-bottom: 2px solid #333; padding-bottom: 0.5rem; }
+h2 { margin-top: 2rem; }
+.summary { background: #f5f5f5; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; }
+th { background: #f0f0f0; }
+.chart { margin: 2rem 0; }
+.method { background: #e8f4f8; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+.limits { background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+</style>
+</head>
+<body>
+<h1>{{TITLE}}</h1>
+
+<div class="summary">
+<h2>Краткий вывод</h2>
+{{SUMMARY}}
+</div>
+
+<h2>Графики</h2>
+<div class="chart" id="chart1"></div>
+<div class="chart" id="chart2"></div>
+
+<h2>Таблицы</h2>
+{{TABLES}}
+
+<div class="method">
+<h2>Как считали</h2>
+{{METHOD}}
+</div>
+
+<div class="limits">
+<h2>Ограничения</h2>
+{{LIMITS}}
+</div>
+
+<script>
+// Данные для графиков вставляются из data/processed/
+{{CHARTS_SCRIPT}}
+</script>
+</body>
+</html>
