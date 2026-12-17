@@ -1,5 +1,6 @@
 ---
 description: Проверяет PLAN.md до сбора данных. Ничего не правит.
+model: routerai/openai/gpt-6.1-sol
 mode: subagent
 permissions:
   - { action: "edit", resource: "*", effect: "deny" }
