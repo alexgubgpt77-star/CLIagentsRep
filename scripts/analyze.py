@@ -92,8 +92,10 @@ def main():
     # хотя ожидаемая реакция ЦБ —反向 (ставка вверх -> курс вниз и наоборот)
     anomalies = monthly.dropna(subset=["rate_delta", "usd_avg"]).copy()
     anomalies["usd_delta"] = anomalies["usd_avg"].diff()
-    # Ожидаем: при росте ставки курс падает (или растёт медленнее), при снижении — растёт.
-    # Аномалия: оба растут или оба падают одновременно.
+    # Нулевые изменения не участвуют в анализе аномалий
+    anomalies = anomalies[(anomalies["rate_delta"] != 0) & (anomalies["usd_delta"] != 0)]
+    # Ожидаем: при росте ставки курс падает (укрепление рубля), при снижении — растёт.
+    # Аномалия: оба растут или оба падают одновременно (знаки совпадают).
     anomalies["anomaly"] = (
         (anomalies["rate_delta"] > 0) & (anomalies["usd_delta"] > 0)
     ) | ((anomalies["rate_delta"] < 0) & (anomalies["usd_delta"] < 0))
